@@ -595,34 +595,144 @@ export const postsData: {
       avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
       username: "sero",
       timeMinutes: 5,
-      image: "/images/20250920_1.jpg",
+      image: "/images/20251108_1.jpg",
       likes: 19,
       description: "",
       commentsCount: 2,
-      swiper:["/images/20250920_1.jpg","/images/20250920_2.jpg","/images/20250920_3.jpg","/images/20250920_4.jpg","/images/20250920_5.jpg","/images/20250920_6.jpg","/images/20250920_7.jpg"]
+      swiper:["/images/20251108_1.jpg","/images/20251108_2.jpg","/images/20251108_3.jpg","/images/20251108_4.jpg","/images/20251108_5.jpg","/images/20251108_6.jpg","/images/20251108_7.jpg"]
     },
     {
       id: 55,
       avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
       username: "sero",
       timeMinutes: 5,
-      image: "/images/20250920_1.jpg",
+      image: "/images/20251111_1.jpg",
       likes: 19,
       description: "",
       commentsCount: 2,
-      swiper:["/images/20250920_1.jpg","/images/20250920_2.jpg","/images/20250920_3.jpg","/images/20250920_4.jpg","/images/20250920_5.jpg","/images/20250920_6.jpg","/images/20250920_7.jpg"]
+      swiper:["/images/20251111_1.jpg","/images/20251111_2.jpg"]
     },
     {
       id: 56,
       avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
       username: "sero",
       timeMinutes: 5,
-      image: "/images/20250920_1.jpg",
+      image: "/images/20251113_1.jpg",
       likes: 19,
       description: "",
       commentsCount: 2,
-      swiper:["/images/20250920_1.jpg","/images/20250920_2.jpg","/images/20250920_3.jpg","/images/20250920_4.jpg","/images/20250920_5.jpg","/images/20250920_6.jpg","/images/20250920_7.jpg"]
-    },
+      swiper:["/images/20251113_1.jpg","/images/20251113_2.jpg","/images/20251113_2.jpg","/images/20251113_4.jpg"] 
+   },
+    {
+      id: 57,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251115_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251115_1.jpg","/images/20251115_2.jpg","/images/20251115_3.jpg","/images/20251115_4.jpg","/images/20251115_5.jpg","/images/20251115_6.jpg","/images/20251115_7.jpg","/images/20251115_8.jpg","/images/20251115_9.jpg","/images/20251115_10.jpg"] 
+   },
+    {
+      id: 58,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251118_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251118_1.jpg","/images/20251118_2.jpg","/images/20251118_3.jpg","/images/20251118_4.jpg","/images/20251118_5.jpg","/images/20251118_6.jpg","/images/20251118_7.jpg"] 
+   },
+    {
+      id: 59,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251124_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251124_1.jpg","/images/20251124_2.jpg"] 
+   },
+    {
+      id: 60,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251129_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251129_1.jpg","/images/20251129_2.jpg","/images/20251129_3.jpg","/images/20251129_4.jpg"] 
+   },
+    {
+      id: 61,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251205_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251205_1.jpg","/images/20251205_2.jpg","/images/20251205_3.jpg","/images/20251205_4.jpg","/images/20251205_5.jpg"] 
+   },
+    {
+      id: 62,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251206_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251206_1.jpg","/images/20251206_2.jpg","/images/20251206_3.jpg"] 
+   },
+    {
+      id: 63,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251212_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251212_1.jpg","/images/20251212_2.jpg"] 
+   },
+    {
+      id: 64,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251213_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251213_1.jpg","/images/20251213_2.jpg","/images/20251213_3.jpg","/images/20251213_4.jpg","/images/20251213_5.jpg","/images/20251213_6.jpg","/images/20251213_7.jpg"] 
+   },
+    {
+      id: 65,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251220_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251220_1.jpg","/images/20251220_2.jpg","/images/20251220_3.jpg","/images/20251220_4.jpg","/images/20251220_5.jpg","/images/20251220_6.jpg","/images/20251220_7.jpg","/images/20251220_8.jpg","/images/20251220_9.jpg"] 
+   },
+    {
+      id: 66,
+      avatar: "https://i.ibb.co/CWbynB2/account3-1.jpg",
+      username: "sero",
+      timeMinutes: 5,
+      image: "/images/20251224_1.jpg",
+      likes: 19,
+      description: "",
+      commentsCount: 2,
+      swiper:["/images/20251224_1.jpg","/images/20251224_2.jpg","/images/20251224_3.jpg","/images/20251224_4.jpg","/images/20251224_5.jpg","/images/20251224_6.jpg","/images/20251224_7.jpg","/images/20251224_8.jpg"] 
+   },
   ],
   saved: [
     {
