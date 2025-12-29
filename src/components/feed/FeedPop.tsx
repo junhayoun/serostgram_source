@@ -1,8 +1,27 @@
+import { useAlert } from "@/context/AlertContext";
+import { useConfirm } from "@/context/ConfirmContext";
 import React from "react";
 
 export interface FeedPopProps {}
 
 const FeedPop: React.FC<FeedPopProps> = ({}) => {
+  const { showAlert } = useAlert();
+  const { confirm } = useConfirm();
+
+  const onConfirm = async () => {
+    const ok = await confirm({
+      title: "서비스 알림",
+      message:
+        "해당 서비스는 결제시 이용 가능합니다. \n '윤준하'님의 신한계좌로 입금하시겠습니까?",
+      okText: "입금",
+      cancelText: "취소",
+    });
+    if (!ok) return;
+
+    // 삭제 로직...
+    showAlert("입금이 완료되었습니다.", "success");
+  };
+
   return (
     <div className="post">
       <div className="info">
@@ -13,7 +32,11 @@ const FeedPop: React.FC<FeedPopProps> = ({}) => {
           <span>m</span>
         </div>
         <div className="more">
-          <img src="/images/show_more.png" alt="show more" />
+          <img
+            src="/images/show_more.png"
+            alt="show more"
+            onClick={onConfirm}
+          />
         </div>
       </div>
 

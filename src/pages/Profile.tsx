@@ -4,7 +4,8 @@ import Modal from "@/components/layout/Modal";
 import { postsData } from "@/data/postData";
 import { Post } from "@/types/post";
 import { useSwipeable } from "react-swipeable";
-
+import { useAlert } from "@/context/AlertContext";
+import { useConfirm } from "@/context/ConfirmContext";
 const Profile: React.FC = () => {
   const [openFeedPop, setOpenFeedPop] = useState(false);
   const [activeTab, setActiveTab] = useState<"home" | "saved" | "tagged">(
@@ -20,7 +21,22 @@ const Profile: React.FC = () => {
     setOpenFeedPop(false);
     setSelectedPost(null); // 닫을 때 선택값도 초기화(추천)
   };
+  const { showAlert } = useAlert();
+  const { confirm } = useConfirm();
 
+  const onConfirm = async () => {
+    const ok = await confirm({
+      title: "서비스 알림",
+      message:
+        "해당 서비스는 결제시 이용 가능합니다. \n '윤준하'님의 신한계좌로 입금하시겠습니까?",
+      okText: "입금",
+      cancelText: "취소",
+    });
+    if (!ok) return;
+
+    // 삭제 로직...
+    showAlert("입금이 완료되었습니다.", "success");
+  };
   return (
     <>
       <div className="post_page">
@@ -37,16 +53,18 @@ const Profile: React.FC = () => {
                     <span>{postsData.home.length}</span> post
                   </p>
                   <p>
-                    <span>1,000M</span> followers
+                    <span>19</span> followers
                   </p>
                   <p>
-                    <span>137</span> following
+                    <span>19</span> following
                   </p>
                 </div>
                 <p className="nick_name">새 로</p>
                 <p className="desc">
                   2025년 새로 활동 기록 <br />
                   2025.5.20 ~ 2025.12.31
+                  <br />
+                  226일의 기록
                 </p>
               </div>
             </div>
@@ -54,7 +72,7 @@ const Profile: React.FC = () => {
           <div className="highlights">
             <div className="highlight highlight_add">
               <div className="img">
-                <img src="/images/plus.png" alt="" />
+                <img src="/images/plus.png" alt="" onClick={onConfirm} />
               </div>
               <p>New</p>
             </div>
@@ -126,16 +144,18 @@ const Profile: React.FC = () => {
                 }`}
               >
                 <div className="post">
-                  {postsData.saved.map((item) => (
-                    <div className="item" key={item.id}>
-                      <img
-                        className="img-fluid item_img"
-                        src={item.image}
-                        alt=""
-                        onClick={() => openPostModal(item)}
-                      />
-                    </div>
-                  ))}
+                  {postsData.saved
+                    .sort((a, b) => b.id - a.id)
+                    .map((item) => (
+                      <div className="item" key={item.id}>
+                        <img
+                          className="img-fluid item_img"
+                          src={item.image}
+                          alt=""
+                          onClick={() => openPostModal(item)}
+                        />
+                      </div>
+                    ))}
                 </div>
               </div>
               {/* TAGGED */}
@@ -145,16 +165,18 @@ const Profile: React.FC = () => {
                 }`}
               >
                 <div className="post">
-                  {postsData.tagged.map((item) => (
-                    <div className="item" key={item.id}>
-                      <img
-                        className="img-fluid item_img"
-                        src={item.image}
-                        alt=""
-                        onClick={() => openPostModal(item)}
-                      />
-                    </div>
-                  ))}
+                  {postsData.tagged
+                    .sort((a, b) => b.id - a.id)
+                    .map((item) => (
+                      <div className="item" key={item.id}>
+                        <img
+                          className="img-fluid item_img"
+                          src={item.image}
+                          alt=""
+                          onClick={() => openPostModal(item)}
+                        />
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>

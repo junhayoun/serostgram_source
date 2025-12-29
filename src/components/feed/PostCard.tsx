@@ -1,5 +1,6 @@
 import React from "react";
-
+import { useAlert } from "@/context/AlertContext";
+import { useConfirm } from "@/context/ConfirmContext";
 export interface PostCardProps {
   avatar: string;
   username: string;
@@ -19,6 +20,22 @@ const PostCard: React.FC<PostCardProps> = ({
   description,
   commentsCount,
 }) => {
+  const { showAlert } = useAlert();
+  const { confirm } = useConfirm();
+
+  const onConfirm = async () => {
+    const ok = await confirm({
+      title: "서비스 알림",
+      message:
+        "해당 서비스는 결제시 이용 가능합니다. \n '윤준하'님의 신한계좌로 입금하시겠습니까?",
+      okText: "입금",
+      cancelText: "취소",
+    });
+    if (!ok) return;
+
+    // 삭제 로직...
+    showAlert("입금이 완료되었습니다.", "success");
+  };
   return (
     <div className="post post_modal">
       <div className="image">
@@ -34,14 +51,22 @@ const PostCard: React.FC<PostCardProps> = ({
             <span>{timeMinutes}m</span>
           </div>
           <div className="more">
-            <img src="/images/show_more.png" alt="show more" />
+            <img
+              src="/images/show_more.png"
+              alt="show more"
+              onClick={onConfirm}
+            />
           </div>
         </div>
 
         <div className="icons">
           <div className="icon_left d-flex">
             <div className="like">
-              <img className="not_loved" src="/images/love.png" />
+              <img
+                className="not_loved"
+                src="/images/heart.png"
+                onClick={onConfirm}
+              />
               <img className="loved" src="/images/heart.png" />
             </div>
             <div className="chat">
@@ -50,6 +75,7 @@ const PostCard: React.FC<PostCardProps> = ({
                 className="btn p-0"
                 data-bs-toggle="modal"
                 data-bs-target="#message_modal"
+                onClick={onConfirm}
               >
                 <img src="/images/bubble-chat.png" />
               </button>
@@ -60,14 +86,19 @@ const PostCard: React.FC<PostCardProps> = ({
                 className="btn p-0"
                 data-bs-toggle="modal"
                 data-bs-target="#send_message_modal"
+                onClick={onConfirm}
               >
-                <img src="/images/send.png" />
+                <img src="/images/send.png" onClick={onConfirm} />
               </button>
             </div>
           </div>
           <div className="save not_saved">
             <img className="hide saved" src="/images/save_black.png" />
-            <img className="not_saved" src="/images/save-instagram.png" />
+            <img
+              className="not_saved"
+              src="/images/save-instagram.png"
+              onClick={onConfirm}
+            />
           </div>
         </div>
 
@@ -79,13 +110,13 @@ const PostCard: React.FC<PostCardProps> = ({
 
         <div className="post_desc">
           <p>
-            <a className="bold" href="#">
+            <a className="bold" href="#" onClick={onConfirm}>
               {username}
             </a>{" "}
             {description}
           </p>
           <p>
-            <a className="gray" href="#">
+            <a className="gray" href="#" onClick={onConfirm}>
               View all {commentsCount} comments
             </a>
           </p>

@@ -1479,11 +1479,30 @@ button.log_btn:hover {
   align-items: center;
   justify-content: center;
 }
+.app_layout {
+  display: flex;
+}
 
+.nav_menu {
+  width: 220px; 
+  position: fixed;
+  height: 100vh;
+  top: 0;
+  left: 0;
+}
+
+.page_content {
+  margin-left: 220px; 
+  width: calc(100% - 220px);
+}
 .profile_container {
   padding: 60px 10px 0;
   margin: auto;
   max-width: 700px;
+}
+
+.more img {
+  cursor: pointer;
 }
 @media screen and (max-width: 991px) {
   .profile_container {
@@ -1967,23 +1986,37 @@ button.log_btn:hover {
 }
 
 /* 좌우 버튼 */
+/* 좌우 버튼: 꺽쇠를 정확히 정중앙에 */
 .nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+
   width: 34px;
   height: 34px;
   border: 0;
   border-radius: 50%;
   background: rgba(0,0,0,0.45);
   color: #fff;
-  font-size: 24px;
-  line-height: 34px;
-  text-align: center;
+
+  /* ✅ 핵심: 중앙 정렬 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ✅ 텍스트 베이스라인 영향 제거 */
+  line-height: 1;
+  padding: 0;
+
+  font-size: 15px;      /* 필요하면 20~24로 조절 */
+  font-weight: 700;     /* 꺽쇠가 얇으면 */
   cursor: pointer;
   user-select: none;
 }
-
+.nav-btn span {
+  display: block;
+  transform: scaleY(1.6);
+}
 .nav-btn.left { left: 10px; }
 .nav-btn.right { right: 10px; }
 
@@ -2024,7 +2057,7 @@ button.log_btn:hover {
   border-radius: 8px;
   font-size: 14px;
   color: #fff;
-  z-index: 9999;
+  z-index: 12000;
   animation: fadeIn 0.3s ease;
 }
 
@@ -2057,7 +2090,7 @@ button.log_btn:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  z-index: 11000;
 }
 
 .confirm-modal {
@@ -2065,6 +2098,7 @@ button.log_btn:hover {
   background: white;
   border-radius: 12px;
   padding: 16px;
+  z-index: 11001;
 }
 
 .confirm-header {

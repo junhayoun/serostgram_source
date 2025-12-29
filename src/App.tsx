@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import Profile from "@/pages/Profile";
 import Login from "@/pages/Login";
 import PrivateRoute from "@/components/auth/PrivateRoute";
+import ScrollToTop from "./components/common/ScrollToTop";
 
 const App: React.FC = () => {
   const { pathname } = useLocation();
@@ -12,6 +13,7 @@ const App: React.FC = () => {
 
   return (
     <div className="app-root">
+      <ScrollToTop />
       {!hideNav && <NavMenu />}
 
       <Routes>

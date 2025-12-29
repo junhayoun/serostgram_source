@@ -48,7 +48,9 @@ const Home: React.FC = () => {
                 </div>
               </div>
               <div className="switch">
-                <a href="#">Switch</a>
+                <a href="#" onClick={onDelete}>
+                  Switch
+                </a>
               </div>
             </div>
 
@@ -56,7 +58,7 @@ const Home: React.FC = () => {
             <div className="suggestions">
               <div className="title">
                 <h4>Suggestions for you</h4>
-                <a className="dark" href="#">
+                <a className="dark" href="#" onClick={onDelete}>
                   See All
                 </a>
               </div>
@@ -64,7 +66,11 @@ const Home: React.FC = () => {
               <div className="cart">
                 <div>
                   <div className="img">
-                    <img src="/images/profile_img.png" alt="" />
+                    <img
+                      src="/images/profile_img.png"
+                      alt=""
+                      onClick={onDelete}
+                    />
                   </div>
                   <div className="info">
                     <p className="name">SE:RO</p>

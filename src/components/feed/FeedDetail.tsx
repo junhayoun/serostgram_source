@@ -8,6 +8,7 @@ type FeedProps = {
 const FeedDetail = ({ post }: FeedProps) => {
   return (
     <PostCardProfile
+      id={post.id}
       avatar={post.avatar}
       username={post.username}
       timeMinutes={post.timeMinutes}

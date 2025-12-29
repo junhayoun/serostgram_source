@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from "react";
 import { useSwipeable } from "react-swipeable";
+import { useAlert } from "@/context/AlertContext";
+import { useConfirm } from "@/context/ConfirmContext";
 
 export interface PostCardProfileProps {
+  id: number;
   avatar: string;
   username: string;
   timeMinutes: number;
@@ -13,6 +16,7 @@ export interface PostCardProfileProps {
 }
 
 const PostCardProfile: React.FC<PostCardProfileProps> = ({
+  id,
   avatar,
   username,
   timeMinutes,
@@ -39,7 +43,22 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
   });
   const canPrev = currentIndex > 0;
   const canNext = currentIndex < images.length - 1;
+  const { showAlert } = useAlert();
+  const { confirm } = useConfirm();
 
+  const onConfirm = async () => {
+    const ok = await confirm({
+      title: "서비스 알림",
+      message:
+        "해당 서비스는 결제시 이용 가능합니다. \n '윤준하'님의 신한계좌로 입금하시겠습니까?",
+      okText: "입금",
+      cancelText: "취소",
+    });
+    if (!ok) return;
+
+    // 삭제 로직...
+    showAlert("입금이 완료되었습니다.", "success");
+  };
   return (
     <div className="post post_modal">
       <div className="image" {...handlers}>
@@ -65,7 +84,7 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
               disabled={!canPrev}
               aria-label="Previous image"
             >
-              ‹
+              <span>{"<"}</span>
             </button>
 
             <button
@@ -78,7 +97,7 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
               disabled={!canNext}
               aria-label="Next image"
             >
-              ›
+              <span>{">"}</span>
             </button>
           </>
         )}
@@ -103,17 +122,25 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
             <img src={avatar} alt={username} />
             <a href="#">{username}</a>
             <span className="circle">.</span>
-            <span>{timeMinutes}m</span>
+            <span>{timeMinutes - id}m</span>
           </div>
           <div className="more">
-            <img src="/images/show_more.png" alt="show more" />
+            <img
+              src="/images/show_more.png"
+              alt="show more"
+              onClick={onConfirm}
+            />
           </div>
         </div>
 
         <div className="icons">
           <div className="icon_left d-flex">
             <div className="like">
-              <img className="not_loved" src="/images/love.png" />
+              <img
+                className="not_loved"
+                src="/images/heart.png"
+                onClick={onConfirm}
+              />
               <img className="loved" src="/images/heart.png" />
             </div>
             <div className="chat">
@@ -123,7 +150,7 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
                 data-bs-toggle="modal"
                 data-bs-target="#message_modal"
               >
-                <img src="/images/bubble-chat.png" />
+                <img src="/images/bubble-chat.png" onClick={onConfirm} />
               </button>
             </div>
             <div className="send">
@@ -133,13 +160,21 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
                 data-bs-toggle="modal"
                 data-bs-target="#send_message_modal"
               >
-                <img src="/images/send.png" />
+                <img src="/images/send.png" onClick={onConfirm} />
               </button>
             </div>
           </div>
           <div className="save not_saved">
-            <img className="hide saved" src="/images/save_black.png" />
-            <img className="not_saved" src="/images/save-instagram.png" />
+            <img
+              className="hide saved"
+              src="/images/save_black.png"
+              onClick={onConfirm}
+            />
+            <img
+              className="not_saved"
+              src="/images/save-instagram.png"
+              onClick={onConfirm}
+            />
           </div>
         </div>
 
@@ -157,7 +192,7 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
             {description}
           </p>
           <p>
-            <a className="gray" href="#">
+            <a className="gray" href="#" onClick={onConfirm}>
               View all {commentsCount} comments
             </a>
           </p>
