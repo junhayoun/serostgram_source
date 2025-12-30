@@ -685,7 +685,7 @@ export const postsData: {
       timeMinutes: 68,
       image: "/images/20251205_1.jpg",
       likes: 19,
-      description: "2025.12.05(금) 부평 본토소곱창 & 서울주막 & 032루프탑 \n #노포 #모듬곱창 #초코바나나 #병뚜껑아트",
+      description: "2025.12.05(금) 부평 본토소곱창 & 서울주막 & 032루프탑 \n #도연첫벙 #노포 #모듬곱창 #초코바나나 #병뚜껑아트",
       commentsCount: 19,
       swiper:["/images/20251205_1.jpg","/images/20251205_2.jpg","/images/20251205_3.jpg","/images/20251205_4.jpg","/images/20251205_5.jpg"] 
    },
