@@ -6,6 +6,7 @@ import Profile from "@/pages/Profile";
 import Login from "@/pages/Login";
 import PrivateRoute from "@/components/auth/PrivateRoute";
 import ScrollToTop from "./components/common/ScrollToTop";
+import NavBottom from "./components/layout/NavBottom";
 
 const App: React.FC = () => {
   const { pathname } = useLocation();
@@ -15,6 +16,7 @@ const App: React.FC = () => {
     <div className="app-root">
       <ScrollToTop />
       {!hideNav && <NavMenu />}
+      {!hideNav && <NavBottom />}
 
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />

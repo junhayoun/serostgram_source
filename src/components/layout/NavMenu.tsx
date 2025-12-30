@@ -45,7 +45,14 @@ const NavMenu: React.FC = () => {
             <ul>
               <li>
                 <Link className={isActive("/home") ? "active" : ""} to="/home">
-                  <img src="/images/accueil.png" alt="home" />
+                  <img
+                    src={
+                      isActive("/home")
+                        ? "/images/accueil_black.png"
+                        : "/images/accueil2.png"
+                    }
+                    alt="home"
+                  />
                   <span className="d-none d-lg-block">Home</span>
                 </Link>
               </li>
