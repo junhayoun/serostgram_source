@@ -1520,10 +1520,29 @@ button.log_btn:hover {
   align-items: center;
   justify-content: flex-start;
 }
-@media screen and (max-width: 498px) {
-  .profile_container .profile_info .cart {
-    flex-direction: column;
-    align-items: flex-start;
+
+@media screen and (max-width: 768px) {
+  .profile_container .profile_info .cart{
+    justify-content: flex-start !important;
+    align-items: flex-start !important;   /* ✅ 위쪽 정렬 */
+    gap: 12px;                            /* ✅ 간격을 gap으로 관리 */
+  }
+
+  /* ✅ 기존 PC margin-right(2em) 제거 */
+  .profile_container .profile_info .cart .img{
+    margin-right: 0 !important;
+    flex: 0 0 84px;                       /* ✅ 사진영역 폭 */
+  }
+
+  .profile_container .profile_info .cart .img img{
+    width: 84px !important;
+    height: 84px !important;
+    margin-top: 16px;
+  }
+
+  .profile_container .profile_info .cart .info{
+    flex: 1 1 auto;
+    min-width: 0;                         /* ✅ 밀림 방지 */
   }
 }
 .profile_container .profile_info .cart .img {
@@ -1842,11 +1861,14 @@ button.log_btn:hover {
 
 /* ✅ 핵심: 피드의 각 post를 가로로 */
 .popup_content .main_section .posts_container .post {
-  display: flex !important;         /* 기존 block 흐름에서 flex로 */
+  display: flex !important;
   flex-direction: row !important;
   gap: 0 !important;
   width: 100%;
-  max-height: 80vh;                 /* 모달 높이 안에서 */
+
+  height: 100% !important;     /* ✅ post가 모달 높이를 먹음 */
+  min-height: 0 !important;     /* ✅ 내부 스크롤/중앙정렬 필수 */
+
   border-radius: 8px;
   overflow: hidden;
 }
@@ -1868,10 +1890,15 @@ button.log_btn:hover {
   order: 1;
   flex: 3;
   background: #000;
+
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: center;      /* ✅ 세로 중앙 */
+  justify-content: center;  /* ✅ 가로 중앙 */
+
   min-width: 60%;
+
+  height: 100% !important;  /* ✅ 기준 높이 확보 */
+  min-height: 0 !important; /* ✅ 내부 contain 계산 안정화 */
 }
 
 /* 이미지 꽉 채우기 */

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useSwipeable } from "react-swipeable";
 import { useAlert } from "@/context/AlertContext";
 import { useConfirm } from "@/context/ConfirmContext";
+import dayjs from "dayjs";
 
 export interface PostCardProfileProps {
   id: number;
@@ -58,6 +59,28 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
 
     // 삭제 로직...
     showAlert("입금이 완료되었습니다.", "success");
+  };
+
+  const getFeedDate = (path: string) => {
+    const fileName = path.split("/").pop() ?? "";
+    return fileName.split("_")[0]; // 확장자 있어도 상관없음
+  };
+
+  const getInstagramTime = (path: string) => {
+    const yyyymmdd = getFeedDate(path);
+    if (!yyyymmdd) return "";
+
+    const postDate = dayjs(yyyymmdd, "YYYYMMDD");
+    const now = dayjs();
+
+    const hours = now.diff(postDate, "hour");
+    const days = now.diff(postDate, "day");
+    const weeks = now.diff(postDate, "week");
+
+    if (hours < 1) return "방금";
+    if (hours < 24) return `${hours}시간`;
+    if (days < 7) return `${days}일`;
+    return `${weeks}주`;
   };
   return (
     <div className="post post_modal">
@@ -122,7 +145,7 @@ const PostCardProfile: React.FC<PostCardProfileProps> = ({
             <img src={avatar} alt={username} />
             <a href="#">{username}</a>
             <span className="circle">.</span>
-            <span>{timeMinutes - id}m</span>
+            <span>{getInstagramTime(image)}</span>
           </div>
           <div className="more">
             <img

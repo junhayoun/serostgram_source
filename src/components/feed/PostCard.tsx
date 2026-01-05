@@ -1,6 +1,7 @@
 import React from "react";
 import { useAlert } from "@/context/AlertContext";
 import { useConfirm } from "@/context/ConfirmContext";
+import dayjs from "dayjs";
 export interface PostCardProps {
   avatar: string;
   username: string;
@@ -36,6 +37,29 @@ const PostCard: React.FC<PostCardProps> = ({
     // 삭제 로직...
     showAlert("입금이 완료되었습니다.", "success");
   };
+
+  const getFeedDate = (path: string) => {
+    const fileName = path.split("/").pop() ?? "";
+    return fileName.split("_")[0]; // 확장자 있어도 상관없음
+  };
+
+  const getInstagramTime = (path: string) => {
+    const yyyymmdd = getFeedDate(path);
+    if (!yyyymmdd) return "";
+
+    const postDate = dayjs(yyyymmdd, "YYYYMMDD");
+    const now = dayjs();
+
+    const hours = now.diff(postDate, "hour");
+    const days = now.diff(postDate, "day");
+    const weeks = now.diff(postDate, "week");
+
+    if (hours < 1) return "방금";
+    if (hours < 24) return `${hours}시간`;
+    if (days < 7) return `${days}일`;
+    return `${weeks}주`;
+  };
+
   return (
     <div className="post post_modal">
       <div className="image">
@@ -48,7 +72,7 @@ const PostCard: React.FC<PostCardProps> = ({
             <img src={avatar} alt={username} />
             <a href="#">{username}</a>
             <span className="circle">.</span>
-            <span>{timeMinutes}m</span>
+            <span>{getInstagramTime(image)}</span>
           </div>
           <div className="more">
             <img

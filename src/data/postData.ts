@@ -467,7 +467,7 @@ export const postsData: {
       likes: 19,
       description: "2025.10.11(토) 부평 불타는 주먹다짐 \n #곱창전골 #인생네컷 #운세",
       commentsCount: 19,
-      swiper:["/images/202501011_1.jpg","/images/20251011_2.jpg","/images/20251011_3.jpg","/images/20251011_4.jpg","/images/20251011_5.jpg"]
+      swiper:["/images/20251011_1.jpg","/images/20251011_2.jpg","/images/20251011_3.jpg","/images/20251011_4.jpg","/images/20251011_5.jpg"]
     },
     {
       id: 43,
@@ -685,7 +685,7 @@ export const postsData: {
       timeMinutes: 68,
       image: "/images/20251205_1.jpg",
       likes: 19,
-      description: "2025.12.05(금) 부평 본토소곱창 & 서울주막 & 032루프탑 \n #도연첫벙 #노포 #모듬곱창 #초코바나나 #병뚜껑아트",
+      description: "2025.12.05(금) 부평 본토소곱창 & 서울주막 & 032루프탑 \n #노포 #모듬곱창 #초코바나나 #병뚜껑아트",
       commentsCount: 19,
       swiper:["/images/20251205_1.jpg","/images/20251205_2.jpg","/images/20251205_3.jpg","/images/20251205_4.jpg","/images/20251205_5.jpg"] 
    },
@@ -705,6 +705,17 @@ export const postsData: {
       avatar: "/images/profile_img.png",
       username: "sero",
       timeMinutes: 68,
+      image: "/images/20251208_1.jpg",
+      likes: 19,
+      description: "2025.12.08(월) 부평 뱃놀이\n #도연첫벙 #투플육회 #약과아이스크림 #부평",
+      commentsCount: 19,
+      swiper:["/images/20251208_1.jpg","/images/20251208_2.jpg"] 
+   },
+    {
+      id: 65,
+      avatar: "/images/profile_img.png",
+      username: "sero",
+      timeMinutes: 68,
       image: "/images/20251212_1.jpg",
       likes: 19,
       description: "2025.12.12(금) 랜선 술먹방 \n #남캠 #전민기 #이이경",
@@ -712,7 +723,7 @@ export const postsData: {
       swiper:["/images/20251212_1.jpg","/images/20251212_2.jpg"] 
    },
     {
-      id: 65,
+      id: 66,
       avatar: "/images/profile_img.png",
       username: "sero",
       timeMinutes: 68,
@@ -723,7 +734,7 @@ export const postsData: {
       swiper:["/images/20251213_1.jpg","/images/20251213_2.jpg","/images/20251213_3.jpg","/images/20251213_4.jpg","/images/20251213_5.jpg","/images/20251213_6.jpg","/images/20251213_7.jpg"] 
    },
     {
-      id: 66,
+      id: 67,
       avatar: "/images/profile_img.png",
       username: "sero",
       timeMinutes: 68,
@@ -734,7 +745,7 @@ export const postsData: {
       swiper:["/images/20251220_1.jpg","/images/20251220_2.jpg","/images/20251220_3.jpg","/images/20251220_4.jpg","/images/20251220_5.jpg","/images/20251220_6.jpg","/images/20251220_7.jpg","/images/20251220_8.jpg","/images/20251220_9.jpg"] 
    },
     {
-      id: 67,
+      id: 68,
       avatar: "/images/profile_img.png",
       username: "sero",
       timeMinutes: 68,
@@ -745,7 +756,7 @@ export const postsData: {
       swiper:["/images/20251222_1.jpg","/images/20251222_2.jpg"] 
    },
     {
-      id: 68,
+      id: 69,
       avatar: "/images/profile_img.png",
       username: "sero",
       timeMinutes: 68,
@@ -754,6 +765,17 @@ export const postsData: {
       description: "2025.12.24(수) 연수동 할매카세 크리스마스 이브 \n #크리스마스 #이브 #간장새우 #석화 #김장쪼끼 #인생네컷 #솔크",
       commentsCount: 19,
       swiper:["/images/20251224_1.jpg","/images/20251224_2.jpg","/images/20251224_3.jpg","/images/20251224_4.jpg","/images/20251224_5.jpg","/images/20251224_6.jpg","/images/20251224_7.jpg","/images/20251224_8.jpg"] 
+   },
+    {
+      id: 70,
+      avatar: "/images/profile_img.png",
+      username: "sero",
+      timeMinutes: 68,
+      image: "/images/20251228_1.jpg",
+      likes: 19,
+      description: "2025.12.28(일) 간석동 천막집 \n #바나나우유 #소주 #일요일 #간석동",
+      commentsCount: 19,
+      swiper:["/images/20251228_1.jpg"] 
    },
   ],
   saved: [

@@ -6,6 +6,7 @@ import { Post } from "@/types/post";
 import { useSwipeable } from "react-swipeable";
 import { useAlert } from "@/context/AlertContext";
 import { useConfirm } from "@/context/ConfirmContext";
+import dayjs from "dayjs";
 const Profile: React.FC = () => {
   const [openFeedPop, setOpenFeedPop] = useState(false);
   const [activeTab, setActiveTab] = useState<"home" | "saved" | "tagged">(
@@ -37,6 +38,14 @@ const Profile: React.FC = () => {
     // 삭제 로직...
     showAlert("입금이 완료되었습니다.", "success");
   };
+
+  const strDt = dayjs("2025-05-20");
+  const fmStrDt = strDt.format("YYYY.MM.DD");
+  const tdyDt = dayjs();
+  const fmTdyDt = tdyDt.format("YYYY.MM.DD");
+
+  const dayDiff = tdyDt.diff(strDt, "day") + 1;
+
   return (
     <>
       <div className="post_page">
@@ -50,21 +59,21 @@ const Profile: React.FC = () => {
                 <p className="name">SE:RO</p>
                 <div className="general_info">
                   <p>
-                    <span>{postsData.home.length}</span> post
+                    게시물 <span>{postsData.home.length}</span>
                   </p>
                   <p>
-                    <span>19</span> followers
+                    팔로워 <span>19</span>
                   </p>
                   <p>
-                    <span>19</span> following
+                    팔로잉 <span>19</span>
                   </p>
                 </div>
                 <p className="nick_name">새 로</p>
                 <p className="desc">
-                  2025년 새로 활동 기록 <br />
-                  2025.5.20 ~ 2025.12.31
+                  moments & memories 📸 <br />
+                  {fmStrDt} ~ {fmTdyDt}
                   <br />
-                  226일의 기록
+                  {dayDiff}일의 순간들
                 </p>
               </div>
             </div>

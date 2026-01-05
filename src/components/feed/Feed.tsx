@@ -1077,6 +1077,18 @@ const postsData = [
     avatar: "/images/profile_img.png",
     username: "sero",
     timeMinutes: 68,
+    image: "/images/20251208_1.jpg",
+    likes: 19,
+    description:
+      "2025.12.08(월) 부평 뱃놀이\n #도연첫벙 #투플육회 #약과아이스크림 #부평",
+    commentsCount: 19,
+    swiper: ["/images/20251208_1.jpg", "/images/20251208_2.jpg"],
+  },
+  {
+    id: 65,
+    avatar: "/images/profile_img.png",
+    username: "sero",
+    timeMinutes: 68,
     image: "/images/20251212_1.jpg",
     likes: 19,
     description: "2025.12.12(금) 랜선 술먹방 \n #남캠 #전민기 #이이경",
@@ -1084,7 +1096,7 @@ const postsData = [
     swiper: ["/images/20251212_1.jpg", "/images/20251212_2.jpg"],
   },
   {
-    id: 65,
+    id: 66,
     avatar: "/images/profile_img.png",
     username: "sero",
     timeMinutes: 68,
@@ -1104,7 +1116,7 @@ const postsData = [
     ],
   },
   {
-    id: 66,
+    id: 67,
     avatar: "/images/profile_img.png",
     username: "sero",
     timeMinutes: 68,
@@ -1126,7 +1138,7 @@ const postsData = [
     ],
   },
   {
-    id: 67,
+    id: 68,
     avatar: "/images/profile_img.png",
     username: "sero",
     timeMinutes: 68,
@@ -1138,7 +1150,7 @@ const postsData = [
     swiper: ["/images/20251222_1.jpg", "/images/20251222_2.jpg"],
   },
   {
-    id: 68,
+    id: 69,
     avatar: "/images/profile_img.png",
     username: "sero",
     timeMinutes: 68,
@@ -1157,6 +1169,18 @@ const postsData = [
       "/images/20251224_7.jpg",
       "/images/20251224_8.jpg",
     ],
+  },
+  {
+    id: 70,
+    avatar: "/images/profile_img.png",
+    username: "sero",
+    timeMinutes: 68,
+    image: "/images/20251228_1.jpg",
+    likes: 19,
+    description:
+      "2025.12.28(일) 간석동 천막집 \n #바나나우유 #소주 #일요일 #간석동",
+    commentsCount: 19,
+    swiper: ["/images/20251228_1.jpg"],
   },
 ];
 

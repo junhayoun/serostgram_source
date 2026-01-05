@@ -53,7 +53,7 @@ const NavMenu: React.FC = () => {
                     }
                     alt="home"
                   />
-                  <span className="d-none d-lg-block">Home</span>
+                  <span className="d-none d-lg-block">홈</span>
                 </Link>
               </li>
               <li id="search_icon">
@@ -65,7 +65,7 @@ const NavMenu: React.FC = () => {
                   }}
                 >
                   <img src="/images/search.png" alt="search" />
-                  <span className="d-none d-lg-block search">Search</span>
+                  <span className="d-none d-lg-block search">검색</span>
                 </a>
               </li>
               <li>
@@ -78,7 +78,7 @@ const NavMenu: React.FC = () => {
                   }}
                 >
                   <img src="/images/compass.png" alt="explore" />
-                  <span className="d-none d-lg-block">Explore</span>
+                  <span className="d-none d-lg-block">탐색 탭</span>
                 </Link>
               </li>
               <li>
@@ -91,7 +91,7 @@ const NavMenu: React.FC = () => {
                   }}
                 >
                   <img src="/images/video.png" alt="reels" />
-                  <span className="d-none d-lg-block">Reels</span>
+                  <span className="d-none d-lg-block">릴스</span>
                 </Link>
               </li>
               <li>
@@ -104,7 +104,7 @@ const NavMenu: React.FC = () => {
                   }}
                 >
                   <img src="/images/send.png" alt="messages" />
-                  <span className="d-none d-lg-block">Messages</span>
+                  <span className="d-none d-lg-block">메시지</span>
                 </Link>
               </li>
               <li>
@@ -112,8 +112,12 @@ const NavMenu: React.FC = () => {
                   className={isActive("/profile") ? "active" : ""}
                   to="/profile"
                 >
-                  <img src="/images/profile_img.png" alt="profile" />
-                  <span className="d-none d-lg-block">Profile</span>
+                  <img
+                    className="circle"
+                    src="/images/profile_img.png"
+                    alt="profile"
+                  />
+                  <span className="d-none d-lg-block">프로필</span>
                 </Link>
               </li>
             </ul>
